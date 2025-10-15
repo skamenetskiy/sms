@@ -1,0 +1,41 @@
+syntax = "proto3";
+package v1;
+option go_package = "/v1";
+
+import "google/api/annotations.proto";
+import "protoc-gen-openapiv2/options/annotations.proto";
+
+option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_swagger) = {
+  info: {
+    title: "gApp Service";
+    description: "Sample gApp service";
+    version: "1.0";
+  };
+};
+
+service Api {
+  rpc Hello (HelloRequest) returns (HelloResponse) {
+    option(google.api.http) = {
+      post: "/api/v1/hello"
+      body: "*"
+    };
+  };
+  rpc Errored (ErroredRequest) returns (ErroredResponse) {
+    option(google.api.http) = {
+      post: "/api/v1/error"
+      body: "*"
+    };
+  };
+}
+
+message HelloRequest {
+  string name = 1;
+}
+
+message HelloResponse {
+  string message = 1;
+}
+
+message ErroredRequest {}
+
+message ErroredResponse {}

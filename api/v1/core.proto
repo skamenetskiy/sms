@@ -1,0 +1,87 @@
+syntax = "proto3";
+package v1;
+option go_package = "/v1";
+
+import "google/protobuf/struct.proto";
+import "google/api/annotations.proto";
+import "protoc-gen-openapiv2/options/annotations.proto";
+
+option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_swagger) = {
+  info: {
+    title: "gApp Service";
+    description: "Sample gApp service";
+    version: "1.0";
+  };
+  responses: {
+    key: "400";
+    value: {
+      description: "Bad Request";
+      schema: {
+        json_schema: {
+          ref: ".v1.Error";
+        }
+      }
+    }
+  }
+  responses: {
+    key: "401";
+    value: {
+      description: "Unauthorized";
+      schema: {
+        json_schema: {
+          ref: ".v1.Error";
+        }
+      }
+    }
+  }
+  responses: {
+    key: "403";
+    value: {
+      description: "Forbidden";
+      schema: {
+        json_schema: {
+          ref: ".v1.Error";
+        }
+      }
+    }
+  }
+  responses: {
+    key: "404";
+    value: {
+      description: "Not Found";
+      schema: {
+        json_schema: {
+          ref: ".v1.Error";
+        }
+      }
+    }
+  }
+  responses: {
+    key: "500";
+    value: {
+      description: "Internal Server Error";
+      schema: {
+        json_schema: {
+          ref: ".v1.Error";
+        }
+      }
+    }
+  }
+  responses: {
+    key: "default";
+    value: {
+      description: "Unexpected Error";
+      schema: {
+        json_schema: {
+          ref: ".v1.Error";
+        }
+      }
+    }
+  }
+};
+
+message Error {
+  int64 code = 1;
+  string message = 2;
+  google.protobuf.Struct details = 3;
+}
